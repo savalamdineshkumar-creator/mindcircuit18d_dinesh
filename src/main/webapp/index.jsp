@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SPIDEY DEVOPS | Cloud & Automation</title>
+<title>SPIDEY DEVOPS | is learing fast</title>
 
 <style>
 * {
@@ -139,7 +139,7 @@ footer {
     <h1>SPIDEY DEVOPS</h1>
 
     <div class="subtitle">
-        CLOUD ENGINEERING | DEVOPS | AUTOMATION
+        learning fast
     </div>
 
     <div class="tagline">
