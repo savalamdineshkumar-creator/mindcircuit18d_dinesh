@@ -1,396 +1,307 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPIDEY DEVOPS | SYSTEM OVERDRIVE</title>
+
+<title>SPIDEY DEVOPS | Learning Journey</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap');
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --red: #ff003c;
-    --cyan: #00f7ff;
-    --black: #030308;
-}
-
 body {
-    background: var(--black);
+    font-family: Arial, sans-serif;
+    background: #080808;
     color: white;
-    font-family: 'Orbitron', sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
 }
 
-#matrix {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    opacity: 0.25;
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252525;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    background: repeating-linear-gradient(
-        transparent 0px,
-        rgba(255,255,255,0.025) 2px,
-        transparent 4px
-    );
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff3030;
+    letter-spacing: 2px;
 }
 
-.main {
-    min-height: 100vh;
-    position: relative;
-    z-index: 2;
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff3030;
+}
+
+.hero {
+    min-height: 75vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    text-align: center;
     padding: 40px 20px;
 }
 
-.status {
-    color: var(--cyan);
-    font-size: 11px;
-    letter-spacing: 5px;
-    border: 1px solid var(--cyan);
-    padding: 12px 22px;
-    box-shadow: 0 0 20px #00f7ff55;
-    animation: pulse 2s infinite;
+.tag {
+    color: #ff3838;
+    border: 1px solid #ff3838;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
 }
 
-h1 {
-    margin-top: 35px;
-    font-size: clamp(40px, 9vw, 105px);
+.hero h1 {
+    font-size: clamp(40px, 8vw, 85px);
     font-weight: 900;
-    letter-spacing: 5px;
-    color: white;
-    text-align: center;
-    text-shadow:
-        4px 4px var(--red),
-        -4px -4px var(--cyan),
-        0 0 40px var(--red);
-    animation: glitch 3s infinite;
-}
-
-@keyframes glitch {
-    0%, 90%, 100% { transform: translate(0); }
-    92% { transform: translate(-4px, 2px); }
-    94% { transform: translate(4px, -2px); }
-    96% { transform: translate(-2px, 0); }
-}
-
-.subtitle {
-    color: var(--red);
-    font-size: clamp(13px, 3vw, 20px);
-    letter-spacing: 8px;
-    margin-top: 15px;
-    text-align: center;
-}
-
-.web {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 100px;
-    opacity: 0.15;
-    animation: spin 20s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.terminal {
-    width: min(600px, 95%);
-    margin-top: 45px;
-    background: rgba(0,0,0,0.9);
-    border: 1px solid var(--red);
-    box-shadow: 0 0 30px #ff003c55;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.terminal-header {
-    padding: 12px;
-    background: #180009;
-    color: var(--red);
-    font-size: 11px;
     letter-spacing: 3px;
 }
 
-.terminal-body {
-    padding: 25px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 14px;
-    line-height: 2;
-    min-height: 175px;
+.hero h1 span {
+    color: #ff3030;
+    text-shadow: 0 0 25px #ff303055;
 }
 
-.line {
-    color: #00ff88;
+.hero p {
+    max-width: 650px;
+    color: #aaa;
+    line-height: 1.8;
+    margin: 20px 0 30px;
 }
 
-.line::before {
-    content: "> ";
-    color: var(--red);
-}
-
-.cursor {
+.btn {
     display: inline-block;
-    width: 8px;
-    height: 16px;
-    background: var(--cyan);
-    animation: blink 0.7s infinite;
-    vertical-align: middle;
+    padding: 14px 30px;
+    background: #ff3030;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
 }
 
-@keyframes blink {
-    50% { opacity: 0; }
+.btn:hover {
+    background: white;
+    color: #ff3030;
+    transform: translateY(-3px);
 }
 
-.tech {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 45px;
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #ff3030;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
 }
 
 .card {
-    padding: 17px 25px;
-    border: 1px solid #ff003c77;
-    background: #120007;
-    color: white;
-    font-size: 12px;
-    letter-spacing: 2px;
+    background: #141414;
+    border: 1px solid #292929;
+    padding: 28px;
+    border-radius: 10px;
     transition: 0.3s;
-    box-shadow: 0 0 10px #ff003c22;
 }
 
 .card:hover {
-    transform: translateY(-10px) scale(1.08);
-    border-color: var(--cyan);
-    color: var(--cyan);
-    box-shadow: 0 0 30px var(--cyan);
+    border-color: #ff3030;
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px #ff303020;
 }
 
-button {
-    margin-top: 40px;
-    padding: 16px 35px;
-    background: transparent;
-    color: var(--red);
-    border: 1px solid var(--red);
-    font-family: 'Orbitron';
-    font-weight: bold;
-    letter-spacing: 3px;
-    cursor: pointer;
-    transition: 0.3s;
+.card h3 {
+    color: #ff3838;
+    margin-bottom: 15px;
 }
 
-button:hover {
-    background: var(--red);
-    color: white;
-    box-shadow: 0 0 35px var(--red);
+.card p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.progress {
+    background: #1c1c1c;
+    border-radius: 20px;
+    height: 9px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #ff3030;
+    border-radius: 20px;
+}
+
+.about {
+    text-align: center;
+    background: #101010;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.9;
 }
 
 footer {
-    margin-top: 55px;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: #666;
     text-align: center;
+    padding: 25px;
+    border-top: 1px solid #252525;
+    color: #777;
+    font-size: 13px;
 }
 
-@keyframes pulse {
-    50% { box-shadow: 0 0 35px var(--cyan); }
+footer span {
+    color: #ff3030;
 }
 
-@media(max-width:600px) {
-    .subtitle { letter-spacing: 3px; }
-    .terminal-body { font-size: 12px; padding: 15px; }
-    .web { font-size: 60px; }
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="matrix"></canvas>
-<div class="web">🕸️</div>
+<header>
+    <div class="logo">SPIDEY <span>DEVOPS</span></div>
 
-<main class="main">
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+</header>
 
-    <div class="status">
-        ● SYSTEM ONLINE // 2026
-    </div>
+<div class="hero" id="home">
 
-    <h1>SPIDEY<br>DEVOPS</h1>
+    <div class="tag">MY DEVOPS LEARNING JOURNEY</div>
 
-    <div class="subtitle">
-        WITH GREAT POWER COMES GREAT AUTOMATION
-    </div>
+    <h1>THINK. BUILD. <span>DEPLOY.</span></h1>
 
-    <div class="terminal">
-        <div class="terminal-header">
-            ROOT@SPIDEY:~ SYSTEM TERMINAL
+    <p>
+        Welcome to SPIDEY DEVOPS.
+        Documenting my journey into AWS Cloud and DevOps.
+        Learning new technologies, building real-world projects
+        and improving every single day.
+    </p>
+
+    <a href="#skills" class="btn">EXPLORE MY JOURNEY</a>
+
+</div>
+
+<section id="skills">
+
+    <h2 class="section-title">MY <span>TECH STACK</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>AWS CLOUD</h3>
+            <p>Learning EC2, S3, IAM, VPC, Load Balancers and cloud infrastructure.</p>
+            <div class="progress"><div class="progress-bar" style="width:65%"></div></div>
         </div>
 
-        <div class="terminal-body" id="terminal">
-            <div class="line">Initializing Spidey DevOps...</div>
+        <div class="card">
+            <h3>LINUX</h3>
+            <p>Working with Linux commands, package management, permissions and servers.</p>
+            <div class="progress"><div class="progress-bar" style="width:70%"></div></div>
         </div>
+
+        <div class="card">
+            <h3>GIT & GITHUB</h3>
+            <p>Learning version control, repositories, branching and collaboration.</p>
+            <div class="progress"><div class="progress-bar" style="width:65%"></div></div>
+        </div>
+
+        <div class="card">
+            <h3>JENKINS</h3>
+            <p>Building CI/CD pipelines and automating application deployment.</p>
+            <div class="progress"><div class="progress-bar" style="width:45%"></div></div>
+        </div>
+
+        <div class="card">
+            <h3>DOCKER</h3>
+            <p>Understanding containers, images and application deployment.</p>
+            <div class="progress"><div class="progress-bar" style="width:35%"></div></div>
+        </div>
+
+        <div class="card">
+            <h3>TERRAFORM</h3>
+            <p>Learning Infrastructure as Code and AWS resource provisioning.</p>
+            <div class="progress"><div class="progress-bar" style="width:40%"></div></div>
+        </div>
+
     </div>
+</section>
 
-    <div class="tech">
-        <div class="card">☁ AWS CLOUD</div>
-        <div class="card">⚙ JENKINS</div>
-        <div class="card">🐳 DOCKER</div>
-        <div class="card">🏗 TERRAFORM</div>
-        <div class="card">🐙 GITHUB</div>
-    </div>
+<section class="about" id="about">
 
-    <button onclick="restartTerminal()">
-        [ REBOOT SYSTEM ]
-    </button>
+    <h2 class="section-title">ABOUT <span>MY JOURNEY</span></h2>
 
-    <footer>
-        BUILD • AUTOMATE • DEPLOY • INNOVATE
+    <p>
+        I am an aspiring AWS Cloud and DevOps Engineer.
+        My goal is to understand cloud technologies, automate
+        infrastructure, build CI/CD pipelines and deploy
+        real-world applications.
         <br><br>
-        POWERED BY SPIDEY DEVOPS © 2026
-    </footer>
+        Every day is an opportunity to learn, experiment,
+        troubleshoot and grow.
+        <br><br>
+        <strong style="color:#ff3030">
+            LEARN. PRACTICE. AUTOMATE. REPEAT.
+        </strong>
+    </p>
 
-</main>
+</section>
 
-<script>
-
-// MATRIX BACKGROUND
-const canvas = document.getElementById("matrix");
-const ctx = canvas.getContext("2d");
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-const letters = "01AWSJENKINSGITHUBDOCKER";
-const fontSize = 14;
-
-let drops = Array(
-    Math.floor(canvas.width / fontSize)
-).fill(1);
-
-function drawMatrix() {
-
-    ctx.fillStyle = "rgba(3,3,8,0.08)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "#ff003c";
-    ctx.font = fontSize + "px monospace";
-
-    drops.forEach((y, i) => {
-
-        const text = letters[
-            Math.floor(Math.random() * letters.length)
-        ];
-
-        ctx.fillText(text, i * fontSize, y * fontSize);
-
-        if (
-            y * fontSize > canvas.height &&
-            Math.random() > 0.975
-        ) {
-            drops[i] = 0;
-        }
-
-        drops[i]++;
-    });
-}
-
-setInterval(drawMatrix, 45);
-
-window.addEventListener("resize", () => {
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    drops = Array(
-        Math.floor(canvas.width / fontSize)
-    ).fill(1);
-
-});
-
-// TERMINAL TYPING ANIMATION
-
-const messages = [
-    "Connecting to AWS Cloud...",
-    "Loading Jenkins Pipeline...",
-    "Checking Docker Containers...",
-    "Initializing Terraform...",
-    "Connecting GitHub Repository...",
-    "CI/CD Pipeline: SUCCESS!",
-    "DEPLOYMENT STATUS: ONLINE!"
-];
-
-let index = 0;
-let timer;
-
-function typeMessage() {
-
-    const terminal = document.getElementById("terminal");
-
-    terminal.innerHTML = '<div class="line"></div>';
-
-    const line = terminal.querySelector(".line");
-    const message = messages[index];
-
-    let char = 0;
-
-    clearInterval(timer);
-
-    timer = setInterval(() => {
-
-        line.textContent = message.substring(0, char + 1);
-
-        char++;
-
-        if (char >= message.length) {
-
-            clearInterval(timer);
-
-            line.innerHTML +=
-                ' <span class="cursor"></span>';
-
-            setTimeout(() => {
-
-                index = (index + 1) % messages.length;
-
-                typeMessage();
-
-            }, 1200);
-        }
-
-    }, 45);
-}
-
-function restartTerminal() {
-
-    index = 0;
-    typeMessage();
-
-}
-
-typeMessage();
-
-</script>
+<footer>
+    © 2026 <span>SPIDEY DEVOPS</span> | Built with Passion ❤️
+</footer>
 
 </body>
 </html>
+```
