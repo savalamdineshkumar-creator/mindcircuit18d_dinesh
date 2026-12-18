@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spidey Gamer Fit</title>
+    <title>Spidey </title>
 
     <style>
         * {
